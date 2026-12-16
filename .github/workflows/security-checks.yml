@@ -8,6 +8,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   dependency-review:
     name: Dependency Review scan
@@ -17,5 +20,6 @@ jobs:
     name: CodeQL SAST scan
     uses: alphagov/govuk-infrastructure/.github/workflows/codeql-analysis.yml@main
     permissions:
+      contents: read
       security-events: write
 
